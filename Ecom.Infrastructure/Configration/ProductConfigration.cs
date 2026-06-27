@@ -15,14 +15,14 @@ namespace Ecom.Infrastructure.Configration
         {
             builder.Property(x => x.Name).IsRequired();
             builder.Property(x => x.Id).IsRequired();
-            builder.Property(x => x.Price).HasColumnType("decimal(18,2)");
+            builder.Property(x => x.NewPrice).HasColumnType("decimal(18,2)");
             builder.HasData(
             new Product
             {
                 Id = 1,
                 Name = "Laptop Dell",
                 Description = "Dell Core i7 Laptop",
-                Price = 45000,
+                NewPrice = 45000,
                 CategoryId = 1
             },
             new Product
@@ -30,7 +30,7 @@ namespace Ecom.Infrastructure.Configration
                 Id = 2,
                 Name = "iPhone 15",
                 Description = "Apple Smartphone",
-                Price = 55000,
+                NewPrice = 55000,
                 CategoryId = 1
             },
             new Product
@@ -38,7 +38,7 @@ namespace Ecom.Infrastructure.Configration
                 Id = 3,
                 Name = "T-Shirt",
                 Description = "Cotton T-Shirt",
-                Price = 500,
+                NewPrice = 500,
                 CategoryId = 2
             },
             new Product
@@ -46,7 +46,7 @@ namespace Ecom.Infrastructure.Configration
                 Id = 4,
                 Name = "Clean Code",
                 Description = "Programming Book",
-                Price = 800,
+                NewPrice = 800,
                 CategoryId = 3
             }
         );

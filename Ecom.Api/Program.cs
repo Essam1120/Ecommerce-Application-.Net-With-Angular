@@ -1,4 +1,7 @@
+using Ecom.Api.Mapping;
 using Ecom.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 namespace Ecom.Api
 {
     public class Program
@@ -14,7 +17,11 @@ namespace Ecom.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.InfrastructureConfiguration(builder.Configuration);
-
+            builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            builder.Services.AddSingleton<IFileProvider>(
+    new PhysicalFileProvider(
+        Path.Combine(Directory.GetCurrentDirectory(), "wwwroot")
+    ));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

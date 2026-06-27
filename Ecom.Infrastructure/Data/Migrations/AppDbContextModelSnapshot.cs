@@ -83,6 +83,20 @@ namespace Ecom.Infrastructure.Data.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("Photos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 2,
+                            ImageName = "Laptop",
+                            ProductId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ImageName = "T-Shirt",
+                            ProductId = 3
+                        });
                 });
 
             modelBuilder.Entity("Ecom.Core.Entities.Product.Product", b =>
@@ -104,7 +118,10 @@ namespace Ecom.Infrastructure.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("NewPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("OldPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -120,7 +137,8 @@ namespace Ecom.Infrastructure.Data.Migrations
                             CategoryId = 1,
                             Description = "Dell Core i7 Laptop",
                             Name = "Laptop Dell",
-                            Price = 45000m
+                            NewPrice = 45000m,
+                            OldPrice = 0m
                         },
                         new
                         {
@@ -128,7 +146,8 @@ namespace Ecom.Infrastructure.Data.Migrations
                             CategoryId = 1,
                             Description = "Apple Smartphone",
                             Name = "iPhone 15",
-                            Price = 55000m
+                            NewPrice = 55000m,
+                            OldPrice = 0m
                         },
                         new
                         {
@@ -136,7 +155,8 @@ namespace Ecom.Infrastructure.Data.Migrations
                             CategoryId = 2,
                             Description = "Cotton T-Shirt",
                             Name = "T-Shirt",
-                            Price = 500m
+                            NewPrice = 500m,
+                            OldPrice = 0m
                         },
                         new
                         {
@@ -144,35 +164,29 @@ namespace Ecom.Infrastructure.Data.Migrations
                             CategoryId = 3,
                             Description = "Programming Book",
                             Name = "Clean Code",
-                            Price = 800m
+                            NewPrice = 800m,
+                            OldPrice = 0m
                         });
                 });
 
             modelBuilder.Entity("Ecom.Core.Entities.Product.Photo", b =>
                 {
-                    b.HasOne("Ecom.Core.Entities.Product.Product", "Product")
+                    b.HasOne("Ecom.Core.Entities.Product.Product", null)
                         .WithMany("Photos")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entities.Product.Product", b =>
                 {
                     b.HasOne("Ecom.Core.Entities.Product.Category", "Category")
-                        .WithMany("products")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("Ecom.Core.Entities.Product.Category", b =>
-                {
-                    b.Navigation("products");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entities.Product.Product", b =>

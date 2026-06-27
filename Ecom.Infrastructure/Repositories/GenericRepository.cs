@@ -25,10 +25,13 @@ namespace Ecom.Infrastructure.Repositories
 
         public async Task DeleteByIdAsync(int id)
         {
-            var entity= await _context.Set<T>().FindAsync(id);
-           _context.Set<T>().Remove(entity);
+            var entity = await GetByIdAsync(id);
+
+            if (entity is null)
+                throw new Exception($"Entity not found");
+
+            _context.Set<T>().Remove(entity);
             await _context.SaveChangesAsync();
-            
         }
 
         public async Task<IReadOnlyList<T>> GetAllAsync()
